@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="robots" content="noindex,nofollow">
+  <title>즐거운조달 — 들어갈 수 있는 나라장터 공고만 골라 드려요</title>
+  <meta name="description" content="사업자등록번호를 넣으면 조달청에 남은 우리 회사 낙찰 이력·업종·보유 면허로 참가자격까지 맞는 나라장터 공고만 골라 드려요. 지금은 이용료가 없어요.">
+  <meta name="keywords" content="나라장터, 입찰공고, 조달, 낙찰, 입찰알림, 참가자격, 즐거운조달">
+  
+  <link rel="stylesheet" href="assets/font.css">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   즐거운조달 랜딩 — 클로브 톤 (2026-11-10, 사장님이 UI볼에서 고른 톤 「클로브 좋아」→「이대로 적용」)
+   배치는 11/03 C안 그대로(가운데 큰 제목 + 실제 화면 미리보기), 색·모양만 앱과 맞췄다
+   · 흰 바탕 + 먹색 + 옅은 회색. 주 버튼은 먹색. 파랑은 안내 딱지에만, 노랑은 로고에만
+   · 첫 화면 바로 아래에 「오늘 추천」 화면을 그대로 보여 준다(예시 표시)
+   ⚠️ 이 파일은 app.css 를 안 읽는다. 색 값은 app.css 맨 위 토큰과 같게 둘 것
+   ═══════════════════════════════════════════════════════════════ */
+:root{
+  --blue:#2b6be4; --blue-hover:#1f5ad0; --blue-ink:#1f56c4; --blue-wash:#e9f1fe; --blue-soft:#d3e2fc;
+  --s900:#191b1e; --s800:#26292e; --s700:#3b3f45; --s600:#555a62; --s500:#6a7079; --s400:#9ea3ab;
+  --s300:#d0d3d8; --s200:#e4e6e9; --s150:#ecedef; --s100:#f1f2f3; --s50:#f6f6f7; --fill:#f4f5f6;
+  --red-ink:#b92b21; --red-wash:#fdecea; --green-ink:#1f7a4d; --green-wash:#e8f5ee; --amber-ink:#9a5b0a; --amber-wash:#fff4df;
+  --r:12px; --frame:1160px;
+  --shadow:none;
+  --font:'Pretendard Landing','Pretendard Variable',Pretendard,-apple-system,system-ui,'Malgun Gothic',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--font);background:#fff;color:var(--s700);font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;caret-color:var(--s900)}
+::selection{background:var(--s900);color:#fff}
+*{scrollbar-width:thin;scrollbar-color:var(--s300) transparent}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+a{color:inherit;text-decoration:none}
+b,strong{font-weight:700;color:var(--s900)}
+h1,h2,h3{color:var(--s900);text-wrap:balance}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;background:var(--s900);color:#fff;
+  padding:10px 16px;border-radius:var(--r);transition:top .12s}
+.skip:focus{top:12px}
+.in{max-width:var(--frame);margin:0 auto;padding:0 32px}
+
+/* ── 버튼 ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;
+  border-radius:12px;border:1px solid var(--s200);background:#fff;color:var(--s900);
+  font:inherit;font-size:15px;font-weight:600;white-space:nowrap;cursor:pointer;
+  transition:background .12s ease,border-color .12s ease,transform .08s ease}
+.btn:hover{background:var(--s50);border-color:var(--s400)}
+.btn:active{transform:translateY(1px)}
+.btn-blue{background:var(--s900);border-color:var(--s900);color:#fff}
+.btn-blue:hover{background:#000;border-color:#000}
+.btn:disabled{background:var(--s100);border-color:var(--s200);color:var(--s500);cursor:not-allowed;transform:none}
+.btn-blue:disabled{background:#9ea3ab;border-color:#9ea3ab;color:#fff}
+.btn-sm{height:38px;padding:0 16px;font-size:14px}
+.btn-lg{height:52px;padding:0 26px;font-size:16px}
+.btn-text{border-color:transparent;background:none}
+.btn-text:hover{background:var(--s100);border-color:transparent}
+
+/* ── 머리 ── */
+.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.9);border-bottom:1px solid transparent;
+  -webkit-backdrop-filter:saturate(180%) blur(10px);backdrop-filter:saturate(180%) blur(10px);transition:border-color .2s}
+.top.stuck{border-bottom-color:var(--s200)}
+.top .in{height:68px;display:flex;align-items:center;gap:20px}
+.mark{display:inline-flex;align-items:center;gap:9px;font-size:19px;font-weight:800;letter-spacing:-.03em;color:var(--s900);min-height:44px}
+.mark img{display:block;height:36px;width:auto;flex:none}
+.top nav{flex:1;display:flex;justify-content:center;gap:2px}
+.top nav a{display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:10px;
+  font-size:15px;font-weight:500;color:var(--s600);transition:background .12s,color .12s}
+.top nav a:hover{background:var(--s100);color:var(--s900)}
+.top .act{display:flex;align-items:center;gap:6px}
+
+/* ── 첫 화면 — 가운데 큰 제목 ── */
+.hero{padding:72px 0 0;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:9px;
+  background:var(--blue-wash);color:var(--blue-ink);font-size:14px;font-weight:600}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--blue);display:inline-block}
+.hero h1{margin-top:22px;font-weight:800;font-size:clamp(40px,6vw,68px);line-height:1.16;letter-spacing:-.045em}
+.hero h1 em{font-style:normal;color:var(--s500)}
+.lede{margin:22px auto 0;max-width:34em;font-size:19px;line-height:1.7;color:var(--s600)}
+.lede b{color:var(--s800);font-weight:600}
+
+/* 사업자번호 칸 — 한 줄 */
+.start{margin:36px auto 0;max-width:560px;text-align:left}
+.bar{display:flex;gap:8px;padding:6px;border:1px solid var(--s300);border-radius:16px;background:#fff;
+  box-shadow:0 1px 2px rgba(15,23,42,.05);transition:border-color .12s,box-shadow .12s}
+.bar:focus-within{border-color:var(--s900);box-shadow:0 0 0 4px rgba(25,27,30,.10)}
+.bar:has(.inp[aria-invalid="true"]){border-color:var(--red-ink);box-shadow:0 0 0 4px rgba(185,28,28,.10)}
+.inp{flex:1;min-width:0;height:52px;padding:0 14px;border:0;border-radius:10px;background:transparent;
+  font-family:var(--font);font-size:20px;font-weight:600;letter-spacing:.04em;color:var(--s900);font-variant-numeric:tabular-nums}
+.inp::placeholder{color:var(--s400);font-weight:500}
+.inp:focus{outline:none}
+.bar .btn{height:52px;border-radius:11px;padding:0 22px}
+.inp-row{display:flex;justify-content:center;gap:12px;align-items:flex-start;margin-top:10px;padding:0 6px}
+.inp-note{font-size:14px;min-height:22px;line-height:1.5}
+.inp-note.err{color:var(--red-ink);font-weight:600}
+.inp-note.hint{color:var(--s500)}
+.inp-note.ok{display:inline-flex;align-items:center;gap:6px;padding:0 10px;border-radius:999px;background:var(--green-wash);
+  color:var(--green-ink);font-weight:700}
+.next{text-align:center;margin:10px 6px 0;padding:12px 14px;border-radius:10px;background:var(--blue-wash);font-size:14px;color:var(--s800);line-height:1.6}
+.legal{text-align:center;margin:10px 6px 0;font-size:13px;color:var(--s500);line-height:1.6}
+.legal a{color:var(--s600);text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:13px 2px;margin:-13px 0}
+.facts{margin-top:18px;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;list-style:none;font-size:14px;color:var(--s600)}
+.facts li{display:inline-flex;align-items:center;gap:6px}
+.facts svg{width:16px;height:16px;flex:none}
+
+/* 화면 미리보기 — 옅은 파랑 판 위에 「오늘 추천」 창 */
+.shot{margin:56px auto 0;max-width:1000px;padding:28px 28px 0;border-radius:24px 24px 0 0;background:var(--fill)}
+.win{background:#fff;border-radius:14px 14px 0 0;
+  box-shadow:0 20px 50px -24px rgba(30,64,175,.35);text-align:left;overflow:hidden}
+.win-bar{display:flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-bottom:1px solid var(--s150)}
+.win-bar i{width:10px;height:10px;border-radius:50%;background:var(--s200)}
+.win-bar span{margin-left:10px;font-size:13px;color:var(--s500)}
+.win-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:20px 24px 14px}
+.win-head .win-title{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em}
+.win-head p{font-size:13px;color:var(--s500);margin-top:2px}
+.ex{font-size:12px;font-weight:600;color:var(--s600);background:var(--s100);padding:3px 9px;border-radius:7px;white-space:nowrap}
+.rows{list-style:none;border-top:1px solid var(--s150)}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:16px 24px;border-bottom:1px solid var(--s150)}
+.row:last-child{border-bottom:0}
+.score{grid-row:span 2;line-height:1}
+.score b{display:block;font-size:30px;font-weight:800;letter-spacing:-.04em;color:var(--s900);font-variant-numeric:tabular-nums}
+.score small{display:block;margin-top:4px;font-size:12px;color:var(--s500)}
+.score.mid b{color:var(--s800)}
+.row .row-t{display:block;font-size:16px;font-weight:600;color:var(--s900);letter-spacing:-.01em;line-height:1.4}
+.row .why{font-size:13px;font-weight:500;color:var(--s500)}
+.row .meta{grid-column:2;font-size:13px;color:var(--s500);font-variant-numeric:tabular-nums}
+.row .meta i{display:inline-block;width:3px;height:3px;margin:0 8px;border-radius:50%;background:var(--s300);vertical-align:middle}
+.chips{grid-row:1 / span 2;grid-column:3;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:7px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip.ok{background:var(--green-wash);color:var(--green-ink)}
+.chip.due{background:var(--red-wash);color:var(--red-ink)}
+.chip.chk{background:var(--amber-wash);color:var(--amber-ink)}
+.chip.dd{background:var(--s100);color:var(--s600)}
+
+/* ── 숫자 ── */
+.count{border-top:1px solid var(--s200);border-bottom:1px solid var(--s200);background:#fff}
+.count .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.count .n{padding:40px 24px 36px;text-align:center}
+.count .n + .n{border-left:1px solid var(--s200)}
+.count .n b{display:block;font-size:clamp(30px,3.6vw,42px);font-weight:800;letter-spacing:-.04em;color:var(--s900);font-variant-numeric:tabular-nums}
+.count .n span{display:block;margin-top:6px;font-size:15px;color:var(--s600)}
+.src{text-align:center;font-size:13px;color:var(--s500);padding:14px 0 0}
+
+/* ── 공통 구역 ── */
+.blk{padding:104px 0 0}
+.kicker{font-size:15px;font-weight:700;color:var(--s500)}
+.blk h2{margin-top:10px;font-weight:800;font-size:clamp(30px,3.8vw,44px);line-height:1.25;letter-spacing:-.04em;max-width:18em}
+.blk .sub{margin-top:14px;font-size:18px;color:var(--s600);max-width:36em;line-height:1.7}
+.center{text-align:center}
+.center h2,.center .sub{margin-left:auto;margin-right:auto}
+
+/* 이렇게 골라요 — 세 단계 */
+.steps{margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;counter-reset:s}
+.steps li{position:relative;padding:28px 26px 26px;border:1px solid var(--s200);border-radius:16px;background:#fff;box-shadow:var(--shadow)}
+.steps li::before{counter-increment:s;content:counter(s);display:inline-flex;align-items:center;justify-content:center;
+  width:30px;height:30px;border-radius:50%;background:var(--s100);color:var(--s900);font-size:14px;font-weight:700}
+.steps h3{margin-top:16px;font-size:19px;font-weight:700;letter-spacing:-.02em}
+.steps p{margin-top:8px;font-size:15px;color:var(--s600);line-height:1.65}
+
+/* 같은 일을 다르게 부르는 공고 */
+.words{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.words > div{padding:30px 30px 28px;border:1px solid var(--s200);border-radius:16px;background:var(--s50)}
+.word{display:flex;align-items:baseline;gap:12px;font-weight:800;font-size:30px;line-height:1.1;letter-spacing:-.03em;color:var(--s900)}
+.word small{font-size:14px;font-weight:500;color:var(--s500);letter-spacing:0}
+.syn{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.syn li{display:inline-flex;align-items:center;height:34px;padding:0 13px;border-radius:9px;background:#fff;
+  border:1px solid var(--s200);color:var(--s800);font-size:15px;font-weight:600}
+.words .note{margin-top:18px;font-size:15px;color:var(--s600);line-height:1.65}
+
+/* 안 하는 일 */
+.nots{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:16px;list-style:none}
+.nots li{border:1px solid var(--s200);border-radius:16px;padding:28px 28px 26px;background:#fff;box-shadow:var(--shadow)}
+.nots .no{display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:7px;background:var(--s100);
+  font-size:13px;font-weight:700;color:var(--s600)}
+.nots h3{margin-top:14px;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.nots p{margin-top:8px;font-size:16px;color:var(--s600);line-height:1.65}
+
+/* ── 마무리 ── */
+.close{margin-top:112px;background:var(--fill)}
+.close .in{padding-top:80px;padding-bottom:84px;text-align:center}
+.close h2{font-weight:800;font-size:clamp(30px,4vw,48px);line-height:1.2;letter-spacing:-.04em}
+.close p{margin-top:12px;font-size:18px;color:var(--s600)}
+.close .cta{margin-top:30px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* ── 바닥 ── */
+footer{border-top:1px solid var(--s200)}
+footer .in{padding-top:36px;padding-bottom:44px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+footer .mark{font-size:18px}
+footer p{margin-top:6px;font-size:14px;color:var(--s500)}
+.f-links{font-size:14px;color:var(--s500);line-height:1.9;text-align:right}
+.f-links a{color:var(--s700);display:inline-flex;align-items:center;min-height:44px;padding:0 3px}
+.f-links a:hover{color:var(--s900);text-decoration:underline;text-underline-offset:3px}
+
+/* ── 좁은 화면 ── */
+@media (max-width:900px){
+  .steps{grid-template-columns:1fr}
+  .words,.nots{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .in{padding:0 16px}
+  .top nav{display:none}
+  .top .act{margin-left:auto}
+  .top .in{height:60px;gap:12px}
+.mark img{height:30px}
+  .hero{padding-top:44px}
+  .lede{font-size:17px}
+  .bar{flex-direction:column;padding:8px}
+  .bar .btn{width:100%}
+  .inp{height:48px;text-align:center}
+  .shot{margin-top:40px;padding:14px 10px 0;border-radius:18px 18px 0 0}
+  .win-head{padding:16px 16px 12px}
+  .row{grid-template-columns:48px minmax(0,1fr);padding:14px 16px;gap:4px 12px}
+  .score b{font-size:24px}
+  .chips{grid-row:auto;grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center;margin-top:4px}
+  .count .in{grid-template-columns:1fr}
+  .count .n{padding:24px 16px}
+  .count .n + .n{border-left:0;border-top:1px solid var(--s200)}
+  .blk{padding-top:72px}
+  .words > div,.nots li,.steps li{padding:22px 20px}
+  .close{margin-top:80px}
+  .close .in{padding-top:56px;padding-bottom:60px}
+  .f-links{text-align:left}
+}
+@media (max-width:420px){
+  .top .act{gap:2px}
+  .top .act .btn-sm{padding:0 12px}
+  .win-bar span{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#start">사업자번호 칸으로 건너뛰기</a>
+
+<header class="top" id="top">
+  <div class="in">
+    <a class="mark" href="#top" aria-label="즐거운조달 처음으로"><img src="assets/logo.svg" alt="즐거운조달" width="88" height="36"></a>
+    <nav aria-label="주요">
+      <a href="#how">어떻게 고르나요</a>
+      <a href="#nots">안 하는 일</a>
+      <a href="https://joyjodal.kr/bid/domestic/" target="_blank" rel="noopener">공고 검색</a>
+      <a href="https://joyjodal.kr/guide/" target="_blank" rel="noopener">입찰 가이드</a>
+    </nav>
+    <div class="act">
+      <a class="btn btn-sm btn-text login" href="https://joyjodal.kr/accounts/login/" target="_blank" rel="noopener">로그인</a>
+      <a class="btn btn-sm btn-blue" href="#start">무료로 시작</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="hero-h">
+  <div class="in">
+    <span class="eyebrow"><i aria-hidden="true"></i>나라장터 공고 추천 · 지금은 이용료 없어요</span>
+    <h1 id="hero-h">들어갈 수 있는 공고만,<br><em>골라 드려요</em></h1>
+    <p class="lede">사업자등록번호를 넣으면 <b>조달청에 남은 우리 회사 낙찰 이력·업종·보유 면허</b>로 참가자격까지 맞는 공고만 남겨요. 새 공고는 3시간마다 받아 다시 골라요.</p>
+
+    <!-- JS 없이도 동작한다: 평범한 GET 폼이라 가입 화면이 ?biz= 로 받아 번호를 미리 채운다 -->
+    <div class="start" id="start">
+      <form id="startForm">
+        <p class="sr" role="status" aria-live="polite" id="live"></p>
+        <label class="sr" for="biz">사업자등록번호 10자리</label>
+        <div class="bar" id="bar">
+          <input class="inp" id="biz" name="biz" type="text" inputmode="numeric" autocomplete="off"
+                 placeholder="사업자등록번호 10자리" maxlength="12" aria-describedby="bizNote"
+                 value="">
+          <button type="submit" class="btn btn-blue" id="go">우리 회사 공고 보기</button>
+        </div>
+        <div class="inp-row"><p class="inp-note hint" id="bizNote">숫자만 넣으면 형식은 저희가 맞춰요.</p></div>
+        <div class="next" id="nextHint" hidden>
+          다음 화면에서 <b>아이디·이메일·비밀번호·휴대폰</b>을 더 받아요.
+        </div>
+        <p class="legal">계속하면 <a href="https://joyjodal.kr/terms/" target="_blank" rel="noopener">이용약관</a>과
+          <a href="https://joyjodal.kr/privacy/" target="_blank" rel="noopener">개인정보처리방침</a>에 동의한 걸로 봐요.</p>
+      </form>
+    </div>
+    <ul class="facts">
+      <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>공인인증서 필요 없어요</li>
+      <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>나라장터 아이디 필요 없어요</li>
+    </ul>
+
+    <div class="shot" aria-label="오늘 추천 화면 예시">
+      <div class="win">
+        <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>joyjodal.kr · 추천 공고</span></div>
+        <div class="win-head">
+          <div><strong class="win-title">오늘 추천 3건</strong><p>(주)○○건설 · 참가자격까지 맞는 공고만</p></div>
+          <span class="ex">예시</span>
+        </div>
+        <ol class="rows">
+          <li class="row">
+            <div class="score"><b>92</b><small>적합도</small></div>
+            <strong class="row-t">노후 상수도 관로 정비 공사</strong>
+            <p class="meta"><span class="why">우리 회사 주력 분야와 같아요</span><i aria-hidden="true"></i>○○시<i aria-hidden="true"></i>추정가격 4.2억</p>
+            <div class="chips"><span class="chip ok">참가자격 맞음</span><span class="chip due">마감 D-6</span></div>
+          </li>
+          <li class="row">
+            <div class="score"><b>84</b><small>적합도</small></div>
+            <strong class="row-t">재난안전 CCTV 통합관제 구축 용역</strong>
+            <p class="meta"><span class="why">‘통합관제’ = 우리 회사 실적 분야</span><i aria-hidden="true"></i>□□공단<i aria-hidden="true"></i>추정가격 2.8억</p>
+            <div class="chips"><span class="chip ok">참가자격 맞음</span><span class="chip dd">마감 D-11</span></div>
+          </li>
+          <li class="row">
+            <div class="score mid"><b>71</b><small>적합도</small></div>
+            <strong class="row-t">도시숲 조성 및 가로수 정비</strong>
+            <p class="meta"><span class="why">지역 제한 안에 있어요</span><i aria-hidden="true"></i>△△군<i aria-hidden="true"></i>추정가격 1.5억</p>
+            <div class="chips"><span class="chip chk">실적 확인 필요</span><span class="chip dd">마감 D-9</span></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="count" aria-label="고르는 근거">
+  <div class="in">
+    <div class="n"><b>3,570,000</b><span>조달청이 공개한 공고</span></div>
+    <div class="n"><b>650,000</b><span>조달기업</span></div>
+    <div class="n"><b>2,280,000</b><span>계약·낙찰 이력</span></div>
+  </div>
+</section>
+<p class="src">근거 — 조달청 나라장터 공공데이터</p>
+
+<section class="blk" id="how" aria-labelledby="how-h">
+  <div class="in">
+    <p class="kicker">어떻게 고르나요</p>
+    <h2 id="how-h">번호 하나 넣으면, 나머지는 기록이 말해 줘요</h2>
+    <ol class="steps">
+      <li><h3>사업자등록번호 입력</h3><p>공인인증서도, 회사 소개서도 필요 없어요. 회사는 번호 10자리로 찾아요.</p></li>
+      <li><h3>조달청 기록 불러오기</h3><p>우리 회사가 낙찰받은 공고, 개찰에 참가한 공고, 보유 면허·업종을 조달청 공공데이터에서 가져와요.</p></li>
+      <li><h3>맞는 공고만, 이유와 함께</h3><p>오늘 올라온 공고 중 참가자격까지 맞는 것만 남기고, 왜 맞는지 한 줄로 붙여 드려요.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="blk" id="words" aria-labelledby="words-h">
+  <div class="in">
+    <p class="kicker">뜻으로 찾기</p>
+    <h2 id="words-h">같은 일을 다르게 불러도 잡아요</h2>
+    <p class="sub">발주처마다 같은 사업을 부르는 말이 달라요. 키워드로만 찾으면 말 하나만 어긋나도 통째로 놓쳐요.</p>
+    <div class="words">
+      <div>
+        <p class="word">CCTV<small>우리 회사가 쓰는 말</small></p>
+        <ul class="syn"><li>영상감시</li><li>영상정보처리기기</li><li>통합관제</li><li>영상관제시스템</li><li>방범카메라</li><li>스마트폴</li></ul>
+        <p class="note">이 여섯 가지로 올라온 공고는 「CCTV」 하나로 찾으면 대부분 안 걸려요.</p>
+      </div>
+      <div>
+        <p class="word">조경<small>우리 회사가 쓰는 말</small></p>
+        <ul class="syn"><li>녹지조성</li><li>가로수 정비</li><li>경관식재</li><li>도시숲</li><li>완충녹지</li></ul>
+        <p class="note">사업명이 바뀌어도 뜻이 같으면 따라가요. 키워드 목록을 다시 손볼 일이 없어요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="nots" aria-labelledby="nots-h">
+  <div class="in">
+    <p class="kicker">미리 말씀드려요</p>
+    <h2 id="nots-h">즐거운조달이 안 하는 일</h2>
+    <ul class="nots">
+      <li><span class="no">안 해요</span><h3>입찰서를 대신 넣어 드리지 않아요</h3>
+        <p>투찰과 서류 제출은 나라장터에서 직접 하셔야 해요. 즐거운조달은 어디에 들어갈지까지만 골라 드려요.</p></li>
+      <li><span class="no">안 해요</span><h3>낙찰을 보장하지 않아요</h3>
+        <p>점수는 지난 낙찰 이력과 참가자격으로 매긴 판단이지 예측이 아니에요.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="close-h">
+  <div class="in">
+    <h2 id="close-h">사업자등록번호 하나로 시작해요</h2>
+    <p>지금은 이용료가 없어요.</p>
+    <div class="cta">
+      <a class="btn btn-blue btn-lg" href="#start">우리 회사 공고 보기</a>
+      <a class="btn btn-lg" href="https://joyjodal.kr/bid/domestic/" target="_blank" rel="noopener">공고 먼저 둘러보기</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in">
+    <div>
+      <span class="mark">즐거운조달</span>
+      <p>나라장터 공공데이터로 공고를 골라 드려요 · 문의 icya01@naver.com</p>
+    </div>
+    <div class="f-links">
+      <a href="https://joyjodal.kr/guide/" target="_blank" rel="noopener">입찰 가이드</a> · <a href="https://joyjodal.kr/terms/" target="_blank" rel="noopener">이용약관</a> · <a href="https://joyjodal.kr/privacy/" target="_blank" rel="noopener">개인정보처리방침</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  /* 머리띠가 붙으면 밑줄 */
+  var top = document.getElementById('top');
+  function stuck(){ top.classList.toggle('stuck', window.scrollY > 8); }
+  window.addEventListener('scroll', stuck, {passive:true}); stuck();
+
+  var f    = document.getElementById('startForm');
+  var biz  = document.getElementById('biz');
+  var note = document.getElementById('bizNote');
+  var hint = document.getElementById('nextHint');
+  var go   = document.getElementById('go');
+  var live = document.getElementById('live');
+  if(!f || !biz) return;
+
+  /* 국세청 사업자등록번호 검증 규칙 */
+  function validBiz(d){
+    if(!/^\d{10}$/.test(d)) return false;
+    var k = [1,3,7,1,3,7,1,3,5], sum = 0, i;
+    for(i = 0; i < 9; i++) sum += (+d[i]) * k[i];
+    sum += Math.floor(((+d[8]) * 5) / 10);
+    return ((10 - (sum % 10)) % 10) === (+d[9]);
+  }
+  function fmt(d){
+    d = d.replace(/\D/g, '').slice(0, 10);
+    if(d.length > 5) return d.slice(0,3) + '-' + d.slice(3,5) + '-' + d.slice(5);
+    if(d.length > 3) return d.slice(0,3) + '-' + d.slice(3);
+    return d;
+  }
+
+  /* JS 가 살아 있을 때만 잠근다 — 꺼져 있으면 평범한 GET 폼으로 그냥 제출된다 */
+  var touched = false;
+  function check(){
+    var raw = biz.value.replace(/\D/g, '');
+    note.className = 'inp-note hint';
+    biz.removeAttribute('aria-invalid');
+    hint.hidden = true;
+    if(raw.length === 0){
+      note.textContent = '숫자만 넣으면 형식은 저희가 맞춰요.';
+      go.disabled = true; return;
+    }
+    if(raw.length < 10){
+      note.textContent = raw.length + '자리 — 10자리를 채워 주세요.';
+      go.disabled = true; return;
+    }
+    if(!validBiz(raw)){
+      note.className = 'inp-note err';
+      note.textContent = '사업자등록번호 규칙에 안 맞아요. 등록증의 10자리를 다시 봐 주세요.';
+      biz.setAttribute('aria-invalid', 'true');
+      go.disabled = true;
+      if(touched) live.textContent = '사업자등록번호를 다시 봐 주세요.';
+      return;
+    }
+    note.className = 'inp-note ok';
+    note.textContent = '확인했어요';
+    hint.hidden = false;
+    go.disabled = false;
+    if(touched) live.textContent = '확인했어요. 다음 화면에서 아이디·비밀번호·휴대폰을 받아요.';
+  }
+
+  biz.addEventListener('input', function(){
+    touched = true;
+    var pos = biz.selectionStart, before = biz.value.length;
+    biz.value = fmt(biz.value);
+    if(pos !== null && biz.value.length !== before) pos += (biz.value.length - before);
+    try { biz.setSelectionRange(pos, pos); } catch(e) {}
+    check();
+  });
+  biz.addEventListener('blur', check);
+  f.addEventListener('submit', function(e){
+    if(go.disabled){ e.preventDefault(); biz.focus(); check(); }
+  });
+  check();
+})();
+</script>
+<script src="assets/preview.js"></script>
+</body>
+</html>
